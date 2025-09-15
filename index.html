@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" width="device-width" >
+
+   <style>
+      body {
+         background-color: magenta;
+         background: linear-gradient(to left, lavender, magenta);
+      }
+      h1 {
+         color: white;
+         text-align: center;
+         shadow: 10px 20px gray;
+      }
+      p {
+         color: white;
+         font-size: 20px;
+      }
+      input {
+         padding: 2px 2px 5px;
+         border-radius: 15px;
+      }
+      button {
+         padding: 2px 2px 5px;
+         border-radius: 15px;
+      }
+      #result {
+         font-size: 20px;
+      }
+
+      button:hover {
+         background-color: blueviolet;
+      }
+      * {
+         transition: all 0.3s ease-in-out;
+      }
+   </style>
+</head>
+<body>
+   <h1>NUMBER LUCK</h1>
+   <p><b><i>GUESS A NUMBER BETWEEN 1 AND 10:</i></b></p>
+   <input type="number" id="userguess" min="1" max="10">
+   <button onclick="checkluck()">CHECK MY LUCK</button>
+
+   <p id="result"></p>
+
+   <script>
+      function checkluck() {
+         let guess=document.getElementById("userguess").value;
+         let randomNum=Math.floor(Math.random() * 10) + 1;
+         let result=document.getElementById("result");
+
+         if (guess == randomNum) {
+            result.innerText="🎉 YOU WIN LUCKY NUMBER WAS " + randomNum;
+            document.body.style.background.Color="lightgreen"
+         } else {
+            result.innerText="❌ TRY AGAIN! LUCKY NUMBER WAS " + randomNum;
+            document.body.style.backgroundColor="lightcoral";
+         }
+      }
+   </script>
+</body>
+</html>
